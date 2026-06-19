@@ -1,4 +1,5 @@
 import ../src/trie
+import std/algorithm
 
 let root = createNode()
 insert(root, "banana")
@@ -25,7 +26,6 @@ assert startsWith(root, "xyz") == false
 echo "startsWith: OK"
 
 # autocomplete
-import std/algorithm
 assert autocomplete(root, "ban").sorted() == @["banana", "band", "bandit"]
 assert autocomplete(root, "man").sorted() == @["manga", "mango"]
 assert autocomplete(root, "map") == @["map"]

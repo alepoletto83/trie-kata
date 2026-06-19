@@ -5,8 +5,8 @@ type
         children: Table[char, Node]
         isEnd: bool
 
-proc createNode*():Node = 
-    Node(children: initTable[char,Node](), isEnd: false)
+func createNode*():Node =
+    Node(isEnd: false)
 
 
 proc insert*(root:Node, word: string) = 
@@ -18,7 +18,7 @@ proc insert*(root:Node, word: string) =
     current.isEnd = true
 
 
-proc findNode(root: Node, word: string): Node =
+func findNode(root: Node, word: string): Node =
     var current = root
     for ch in word:
         if ch notin current.children:
@@ -26,21 +26,21 @@ proc findNode(root: Node, word: string): Node =
         current = current.children[ch]
     return current
 
-proc search*(root: Node, word: string): bool =
+func search*(root: Node, word: string): bool =
     let node = findNode(root, word)
     return node != nil and node.isEnd
 
-proc startsWith*(root: Node, prefix: string): bool =
+func startsWith*(root: Node, prefix: string): bool =
     return findNode(root, prefix) != nil
 
 
-proc DFSearch(node:Node, prefix: string, results: var seq[string]) =
+func DFSearch(node:Node, prefix: string, results: var seq[string]) =
     if node.isEnd:
         results.add(prefix)
     for ch, childNode in node.children:
         DFSearch(childNode, prefix & ch, results)
 
-proc autocomplete*(root: Node, prefix: string): seq[string] =
+func autocomplete*(root: Node, prefix: string): seq[string] =
     var current = findNode(root,prefix)
     if current == nil:
         return @[]
@@ -49,10 +49,12 @@ proc autocomplete*(root: Node, prefix: string): seq[string] =
     return results
 
 proc deleteChar(node: Node, word: string, i: int): bool =
+    # fim da palavra
     if i == word.len:
         if not node.isEnd:
             return false
         node.isEnd = false
+        # so deleta se nao tem mais filhos
         return node.children.len == 0
 
     let ch = word[i]
@@ -62,6 +64,7 @@ proc deleteChar(node: Node, word: string, i: int): bool =
     let shouldDelete = deleteChar(node.children[ch], word, i + 1)
     if shouldDelete:
         node.children.del(ch)
+        # responde sobre si mesmo se agora que removeu o filho pode ser removido
         return not node.isEnd and node.children.len == 0
 
     return false

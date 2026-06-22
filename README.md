@@ -70,12 +70,6 @@ trie-kata/
 
 ## Running
 
-**TypeScript** (requires Node.js):
-
-```sh
-npx tsx src/trie.ts
-```
-
 **Nim** (requires [Nim](https://nim-lang.org/install.html)):
 
 ```sh

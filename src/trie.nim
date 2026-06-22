@@ -49,12 +49,10 @@ func autocomplete*(root: Node, prefix: string): seq[string] =
     return results
 
 proc deleteChar(node: Node, word: string, i: int): bool =
-    # fim da palavra
     if i == word.len:
         if not node.isEnd:
             return false
         node.isEnd = false
-        # so deleta se nao tem mais filhos
         return node.children.len == 0
 
     let ch = word[i]
@@ -64,7 +62,6 @@ proc deleteChar(node: Node, word: string, i: int): bool =
     let shouldDelete = deleteChar(node.children[ch], word, i + 1)
     if shouldDelete:
         node.children.del(ch)
-        # responde sobre si mesmo se agora que removeu o filho pode ser removido
         return not node.isEnd and node.children.len == 0
 
     return false

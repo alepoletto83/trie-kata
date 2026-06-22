@@ -22,13 +22,13 @@ words: be, bee, can, cat   (* = isEnd)
 
 ## Operations
 
-| Operation              | Description                                                      | Time   |
-| ---------------------- | ---------------------------------------------------------------- | ------ |
-| `insert(word)`         | Walk/create nodes char by char, mark last as `isEnd`             | O(k)   |
-| `search(word)`         | Walk nodes, return `isEnd` of last node                          | O(k)   |
-| `startsWith(prefix)`   | Walk nodes, return true if the prefix path exists                | O(k)   |
-| `autocomplete(prefix)` | Find the prefix node, DFS to collect all words below             | O(k+n) |
-| `deleteWord(word)`     | Unmark `isEnd`, then prune orphan nodes on the way back up       | O(k)   |
+| Operation              | Description                                                | Time   |
+| ---------------------- | ---------------------------------------------------------- | ------ |
+| `insert(word)`         | Walk/create nodes char by char, mark last as `isEnd`       | O(k)   |
+| `search(word)`         | Walk nodes, return `isEnd` of last node                    | O(k)   |
+| `startsWith(prefix)`   | Walk nodes, return true if the prefix path exists          | O(k)   |
+| `autocomplete(prefix)` | Find the prefix node, DFS to collect all words below       | O(k+n) |
+| `deleteWord(word)`     | Unmark `isEnd`, then prune orphan nodes on the way back up | O(k)   |
 
 _k = word/prefix length, n = number of results_
 
@@ -63,7 +63,6 @@ use a hash map.
 ```
 trie-kata/
   src/
-    trie.ts       # TypeScript implementation
     trie.nim      # Nim implementation
   tests/
     tests.nim     # Nim tests
